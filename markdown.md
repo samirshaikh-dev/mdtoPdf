@@ -1,220 +1,131 @@
-# meelTe: Ad Data Fixes for Google Search
+# meelTe: Alternative Pages Strategy
 
-### Six data gaps in our public ad pages that hold back local search visibility
+### Reach people at the exact moment they are looking for something better
 
-> **Ask:** Backend and app team approval to fix the data gaps below, starting with the critical location fields.
+> **Ask:** Approval to build and publish the first 6 alternative pages.
 
 ---
 
 ## The Idea
 
-Our public ad pages (`meelte.com/ads/[id]`) are built to rank on Google for local searches such as "Pani Puri near me", "Chai in Bellandur" and "two wheeler repair in Bengaluru". For that, Google needs clear details about where each ad is, what it sells and when it was last updated.
+People often search Google for "[popular platform] alternatives" when they are frustrated with cost, complexity or noise. They already understand the category, so they are far closer to acting than a casual reader.
 
-We checked live production data (6 sample ads). Ad identity, coordinates and dates work well. But **city, state and country are empty in every ad**, catalogue ads show no products, and ads have no "last updated" date. These gaps weaken local search relevance and delay Google from noticing changes.
+An **alternative page** is an honest guide that meets them there. It explains why they are looking, compares a few real options (including the platform they know) and shows where meelTe fits best.
+
+| Page type | Searched as | Role |
+|---|---|---|
+| Regular landing page | "promote local shop online" | Explains meelTe from scratch |
+| **Alternative page** | "justdial alternatives" | Captures people ready to switch |
+| Comparison page | "meelte vs nextdoor" | Helps people choosing between two known brands |
 
 ---
 
-## What meelTe Gains From Fixing This
+## What meelTe Gains
 
 | Benefit | What it means |
 |---|---|
-| **Stronger local relevance** | Google can match ads to city and neighborhood searches |
-| **Richer search results** | Complete address and price details support enhanced listings on Google |
-| **Menus and catalogues become visible** | Every product in a catalogue ad can be found on Google and seen by web visitors |
-| **Faster updates in search** | Price and offer changes reach Google sooner |
-| **Better quality pages** | Fewer thin pages, so Google trusts the whole site more |
+| **Visibility** | meelTe appears in searches next to household names in local commerce and events |
+| **Lower competition** | Specific searches like "apps like nearbuy without prepaid vouchers" are easier to win than broad terms |
+| **Ready-to-act visitors** | People searching for alternatives need less convincing and are more likely to install or enquire |
+| **Both sides of the marketplace** | Shopkeepers looking for simpler promotion, and consumers and event hosts looking for better local discovery |
+| **Topical authority** | A set of quality guides tells Google meelTe is a serious source on hyperlocal discovery |
 
 ---
 
-## The Six Issues
+## The First 6 Pages
 
-| # | Issue | Priority | Impact on search | Owner |
-|---|---|---|---|---|
-| **1** | City, state and country are empty in all 6 sample ads | **Critical** | Address data cannot be completed for Google; city-wide local searches suffer | Backend and app |
-| **2** | Location text contains Google Plus Codes (such as `WMFG+4FG`) or only a plot or floor number, with no neighborhood field | **High** | Unreadable page titles; ads cannot rank for searches such as "in Bellandur" | Backend and app |
-| **3** | Catalogue ads return no product list | **High** | Menus and multi-item offers are invisible to Google and to web visitors | Backend |
-| **4** | No "last updated" date on ads | **Medium** | Google cannot tell when prices or offers change, so it re-checks pages less often | Backend |
-| **5** | No PIN code | **Medium** | Weaker matching in Google's local map results | App |
-| **6** | Ads published with no price, no discount and a very short description (for example, "come and enjoy") | **Medium** | Google may treat these as thin, low-value pages | App |
-
----
-
-## The Fixes
-
-| # | What to change | Example |
+| Page | Who it attracts | What meelTe offers them |
 |---|---|---|
-| **1** | When a merchant pins a location, look up the address from the coordinates and save city, state and country | Bengaluru, Karnataka, India |
-| **2** | Add a separate neighborhood field, and make the location text start with a readable street, landmark or building name | Bellandur; "Opposite Central Mall, Bellandur, Bengaluru" |
-| **3** | Include the product list (name, price, photo) with each catalogue ad | Classic Vada Pav, ₹50 |
-| **4** | Return an "updated at" date, refreshed whenever the merchant edits the ad | 20 Nov 2026 |
-| **5** | Capture and return the PIN code | 560103 |
-| **6** | In the ad creation form, require either a price or a stated discount | Flat 10% off, or ₹50 |
+| **Justdial Alternatives** | Shopkeepers and restaurants | Simple catalogues and time-limited offers, without sales-call friction |
+| **Meta Ads Alternatives for Local Shops** | Small business owners with little marketing time | AI menu photo import and AI product images, with no ad budget to manage |
+| **Nearbuy Alternatives** | Local shoppers | Nearby offers sorted by distance, with clear start and end dates and no prepaid vouchers |
+| **Meetup Alternatives** | Event hosts and attendees | Approval-based join requests and group sizes |
+| **Nextdoor Alternatives (India)** | Local residents | Structured offers, events and friend chat in one app |
+| **WhatsApp Marketing Alternatives for Local Shops** | Shopkeepers relying on WhatsApp Status | Customers can follow the shop and get update alerts, beyond existing contacts |
+
+**Start with:** Justdial, Nearbuy and Meetup. Each reaches a different audience.
 
 ---
 
-## What an Ad Looks Like After the Fixes
+## What Every Page Contains
 
-Once the data is complete, every ad page can publish a full structured-data block (JSON-LD) that tells Google exactly what the ad is, who is offering it and where. This is the target output for a normal ad:
+1. **Clear title and heading** matching what people search
+2. **Short introduction** that recognizes why people use the platform and where it frustrates them
+3. **Quick comparison table** of meelTe and 3-4 real alternatives
+4. **Why people choose meelTe**, based only on features the app has today
+5. **Fair review of each alternative:** its strengths, its limits and who it suits best
+6. **5-6 FAQs** with plain answers
+7. **Clear next step:** download the app, or contact us to list a shop
 
-```html
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Offer",
-      "@id": "https://meelte.com/ads/92dba26d-638c-47f0-b596-ad2b1ae8e7b2#offer",
-      "url": "https://meelte.com/ads/92dba26d-638c-47f0-b596-ad2b1ae8e7b2",
-      "name": "All Vegetables and Fruits Available",
-      "description": "Vegetables, fruits and cold drinks at Shri Paradise, Bengaluru.",
-      "image": "https://meelte.com/REPLACE-WITH-AD-IMAGE.jpg",
-      "price": "10",
-      "priceCurrency": "INR",
-      "validThrough": "2027-09-30",
-      "offeredBy": {
-        "@type": "GroceryStore",
-        "name": "Sri Madhurama Prasanna Sri Sai Vegetables",
-        "image": "https://meelte.com/REPLACE-WITH-AD-IMAGE.jpg",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Shri Paradise",
-          "addressLocality": "Bengaluru",
-          "addressRegion": "Karnataka",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 12.9356346,
-          "longitude": 77.7038372
-        }
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://meelte.com/"},
-        {"@type": "ListItem", "position": 2, "name": "All Vegetables and Fruits Available"}
-      ]
-    }
-  ]
-}
-</script>
-```
+---
 
-`REPLACE-WITH-AD-IMAGE.jpg` stands for the real ad image on each page.
+## Our Standards
 
-### Where each field comes from
+Trust is what makes these pages work, so we hold to a few rules:
 
-| Field in the block | Data it needs | Fix |
+- **Honest comparisons:** we credit what competitors do well. No attack pages.
+- **Accurate claims:** meelTe is available on Android and iOS, the web app is coming soon, and purchases and event fees are settled directly between the people involved.
+- **No exaggeration:** no "#1 app" claims and no promised footfall or sales numbers.
+- **Genuinely unique pages:** each page has its own analysis, not a template with the name swapped.
+- **Kept current:** every page shows a "last updated" date and is reviewed quarterly.
+
+---
+
+## Technical Approach (Short)
+
+- Pages live under `meelte.com/alternatives`, with one hub page linking all guides.
+- They are built as fast, pre-rendered pages, so Google reads them easily and they load quickly on mobile.
+- Each page is added to the sitemap, carries FAQ and breadcrumb markup, and is linked from the merchant, how-it-works and FAQ pages.
+- Comparison tables are designed to read cleanly on a phone.
+
+---
+
+## 8-Week Plan
+
+| When | Focus | Result |
 |---|---|---|
-| `addressLocality`, `addressRegion`, `addressCountry` | City, state and country saved on the ad | **#1** |
-| `streetAddress` | Readable street, landmark or building name (and neighborhood) instead of a Plus Code | **#2** |
-| `geo` | Coordinates (already working today) | none needed |
-| `price`, `priceCurrency` | A price or stated discount on every ad | **#6** |
-| `postalCode` (added to the address once available) | PIN code, for example `560103` | **#5** |
-| `name`, `description`, `image`, `url`, `validThrough` | Ad title, description, photo, link and end date (already working today) | none needed |
-
-The "last updated" date (fix #4) is used in the sitemap `lastmod` value, so Google knows when to re-check the page.
-
-### Catalogue ads (fix #3)
-
-Once the backend returns the product list, catalogue ads add the items under the business, so each product can be read by Google:
-
-```json
-"hasOfferCatalog": {
-  "@type": "OfferCatalog",
-  "name": "Menu",
-  "itemListElement": [
-    {
-      "@type": "Offer",
-      "price": "50",
-      "priceCurrency": "INR",
-      "itemOffered": {
-        "@type": "Product",
-        "name": "Classic Vada Pav",
-        "image": "https://meelte.com/REPLACE-WITH-PRODUCT-IMAGE.jpg"
-      }
-    }
-  ]
-}
-```
-
-### Before and after
-
-| | Today | After the fixes |
-|---|---|---|
-| City, state, country | Empty | Bengaluru, Karnataka, IN |
-| Street / area | Plus Code such as `WMFG+4FG` or a plot number | Readable street, landmark or building, with neighborhood |
-| PIN code | Missing | 560103 |
-| Catalogue products | Not returned | Name, price and photo for every item |
-| Last updated | Missing | Refreshed on every merchant edit |
-| Price / discount | Sometimes blank | Always present |
-| Structured data on the page | Incomplete address, partial details | Complete, as shown above |
-
----
-
-## What We Get After These Changes
-
-| Benefit | Why it happens |
-|---|---|
-| **Ads can match searches by city and neighborhood** | Locality, region and street are filled in, so "Chai in Bellandur" has real address data to match |
-| **Complete, valid structured data on every ad** | No empty fields, so Google can read the offer, the business and the location without guessing |
-| **Better page titles and snippets** | Readable locations replace Plus Codes in titles and descriptions |
-| **Menus and catalogues become searchable** | Each product appears as its own item with name, price and photo |
-| **Faster pickup of price and offer changes** | The updated date tells Google when to re-crawl |
-| **Fewer thin pages** | Required price or discount and better descriptions keep low-value ads out of the "thin content" bucket |
-| **Stronger map and "near me" signals** | PIN code plus coordinates plus a full address agree with each other |
-| **Cleaner reporting in Search Console** | Fewer structured-data warnings, so real problems are easier to spot |
-| **One data format for web, app and search** | The same complete fields serve the website, the app and Google |
-
-Structured data helps Google understand a page and can make it eligible for richer listings, but it does not guarantee rankings or a particular display. We will measure results in Search Console and report only what we see.
-
----
-
-## What We Already Do on the Website
-
-Until the data is fixed, the website covers part of the gap:
-
-- **Readable locations:** it removes Plus Codes and pulls out the first readable part of the address.
-- **Quality filter:** ads with no price, no discount, no location and almost no description are kept out of Google and the sitemap.
-- **Sitemap dates:** it uses the update date when available, and falls back to the creation date.
-- **Ready for products:** the ad page already shows a product list as soon as the backend sends one.
-
-These are stopgaps. They cannot create a missing city or restore a missing product list, so the data fixes are still needed.
-
----
-
-## Fix Plan
-
-| Priority | Fixes | Reason |
-|---|---|---|
-| **First** | #1 City, state and country; #2 Neighborhood field | Biggest effect on local search, so they unlock everything else |
-| **Second** | #3 Catalogue products; #4 Updated date | Make content visible and keep Google up to date |
-| **Third** | #5 PIN code; #6 Required price or discount | Strengthen location signals and raise page quality |
+| **Weeks 1-2** | Check existing search data, confirm keywords and verify product claims | Approved keyword and page plan |
+| **Weeks 3-4** | Write the first 3 pages and prepare real app screenshots | Fact-checked content ready |
+| **Weeks 5-6** | Build the hub and page template, set up sitemap and links, test speed on mobile | Ready to publish |
+| **Week 7** | Publish pages 1-3 and the hub; submit to Google Search Console | First batch live |
+| **Week 8** | Publish pages 4-6 | All 6 pages live |
+| **Ongoing** | Monthly tracking, quarterly refresh; expand only after the first batch performs | Steady improvement |
 
 ---
 
 ## How We Will Measure Success
 
-| What we track | What it tells us |
-|---|---|
-| Share of ads with city, state, country and neighborhood filled | Whether the data gap is closed |
-| Ads indexed by Google, and any drop in "thin content" exclusions | Whether page quality is improving |
-| Impressions and clicks for city and neighborhood searches | Whether local visibility is growing |
-| Catalogue ads showing product lists on the web | Whether menus are now visible |
-| Time for an ad edit to appear in Google | Whether the updated date is working |
+| Area | What we track | 90-day benchmark |
+|---|---|---|
+| **Indexing** | Share of pages Google has indexed | 100% within 21 days of launch |
+| **Visibility** | Impressions for alternative-type searches | Steady monthly growth |
+| **Rankings** | Position for main and specific searches | Top 20 for main terms, top 10 for specific ones |
+| **Traffic quality** | Clicks and click-through rate | Above 3.5% on pages ranking in the top 10 |
+| **Results** | App store clicks and merchant enquiries | Measurable installs and enquiries |
 
-We will report only what we can see in Search Console and our own data, and will not promise ranking results.
+These are benchmarks, not promises. Rankings depend on competition, so we will report what we actually see.
+
+---
+
+## Risks We Are Managing
+
+| Risk | How we prevent it |
+|---|---|
+| Thin or repeated content | Each page is written for its own audience and checked for unique value |
+| Mass-produced city pages | Not allowed. We focus on quality guides first |
+| Pages competing with each other | One main search and one purpose per page |
+| Wrong claims about competitors or meelTe | Every claim is checked before publishing |
+| Generic, low-quality writing | Plain, specific, human-edited copy based on real app workflows |
 
 ---
 
 ## Recommendation and Next Step
 
-**Start with fixes #1 and #2 (location data), because they affect every ad, then follow with the rest in the order above.**
+**Build the first 3 pages (Justdial, Nearbuy, Meetup) and the hub, then add the other 3 once the first batch is indexed.**
 
-**Requested approval:** Go-ahead for the backend and app teams to begin with the location fixes. The updated data format, with a target example for every field, is ready to share with them.
+**Requested approval:** Go-ahead to begin Weeks 1-2. The keyword and page plan will be ready for your review at the end of that phase.
 
-> **The goal: every meelTe ad carries complete, readable information, so Google can match it to the person searching nearby.**
+> **The goal: when someone searches for a better way to find or promote local offers and events, meelTe is the honest option they find.**
 
 ---
 
