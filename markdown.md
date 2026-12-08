@@ -1,117 +1,196 @@
-# meelTe: AI Search Visibility Proposal
+# meelTe: Ad Data Fixes for Google Search
 
-### Be the answer when people ask AI where to find local events and businesses
+### Six data gaps in our public ad pages that hold back local search visibility
 
-> **Ask:** Approval to start a 90-day AI search visibility program.
-
----
-
-## The Opportunity in One Minute
-
-People no longer only search Google and click links. They ask AI assistants such as ChatGPT, Gemini and Perplexity, and Google itself now shows AI-written answers at the top of the page.
-
-Typical questions:
-
-- *How can I discover events happening near me?*
-- *Which platforms help local businesses reach nearby customers?*
-- *How can I promote my business within my local community?*
-- *Where can I find activities and communities in Ahmedabad?*
-
-These are exactly the problems meelTe solves. An AI assistant gives one summarized answer instead of ten links, so the platforms it understands and trusts are the ones it mentions. We propose a focused plan to make meelTe one of them.
+> **Ask:** Backend and app team approval to fix the data gaps below, starting with the critical location fields.
 
 ---
 
-## The Plan: Three Complementary Approaches
+## The Idea
 
-| Approach | In simple terms | What we do | What meelTe gets |
-|---|---|---|---|
-| **AEO** Answer Engine Optimization | Give clear answers to real questions | Publish question-based guides, how-tos and FAQs that start with a direct answer | Visibility in featured answers, AI Overviews and voice results |
-| **AIO** AI Optimization | Make meelTe easy for AI to understand | Clear, accurate, well-organized pages that explain what meelTe is, who it is for and what it does | Correct, consistent representation of the platform everywhere |
-| **GEO** Generative Engine Optimization | Earn a place in AI recommendations | Build genuine brand mentions, partnerships and quality content that establish meelTe's relevance | A stronger chance of being referenced when AI answers local-discovery questions |
+Our public ad pages (`meelte.com/ads/[id]`) are built to rank on Google for local searches such as "Pani Puri near me", "Chai in Bellandur" and "two wheeler repair in Bengaluru". For that, Google needs clear details about where each ad is, what it sells and when it was last updated.
+
+We checked live production data (6 sample ads). Ad identity, coordinates and dates work well. But **city, state and country are empty in every ad**, catalogue ads show no products, and ads have no "last updated" date. These gaps weaken local search relevance and delay Google from noticing changes.
 
 ---
 
-## 1. AEO: Answer the Questions People Ask
+## What meelTe Gains From Fixing This
 
-**What we do:** Turn real user questions into helpful content, each starting with a short, direct answer followed by detail.
-
-| Question people ask | Content we publish |
+| Benefit | What it means |
 |---|---|
-| What is a hyperlocal community platform? | A complete guide to hyperlocal communities |
-| How can I find local events? | How to discover events in your city |
-| How can small businesses advertise locally? | A guide to local business advertising |
-| How do I create an advertisement? | Step-by-step: creating an advertisement on meelTe |
-| How can I promote a community event? | A guide to promoting local events |
-
-FAQ sections on key pages will answer common questions, for example who can create advertisements and how businesses promote their services.
-
-**What meelTe gets:** more qualified visitors who are already looking for a solution, a clearer understanding of meelTe's features, and a direct path from helpful content to registration.
+| **Stronger local relevance** | Google can match ads to city and neighborhood searches |
+| **Richer search results** | Complete address and price details support enhanced listings on Google |
+| **Menus and catalogues become visible** | Every product in a catalogue ad can be found on Google and seen by web visitors |
+| **Faster updates in search** | Price and offer changes reach Google sooner |
+| **Better quality pages** | Fewer thin pages, so Google trusts the whole site more |
 
 ---
 
-## 2. AIO: Make meelTe Easy to Understand
+## The Six Issues
 
-**What we do:** Make sure anyone, human or AI, can understand meelTe in seconds.
-
-- Clear descriptions on the homepage, About page, features, advertising and events pages
-- One consistent description of meelTe across the website, social profiles and business listings
-- Well-organized pages with clear headings and structured data
-- Accurate, up-to-date business and event information
-- Key public information available on regular website pages, not only inside the app
-
-**What meelTe gets:** less confusion about what the platform does, a consistent brand image, and a solid foundation that makes AEO and GEO work better.
-
----
-
-## 3. GEO: Build the Authority AI Recommends
-
-**What we do:** Build the kind of genuine, credible presence that AI systems rely on when recommending a platform.
-
-- Authoritative articles, such as *How Hyperlocal Communities Are Changing Local Engagement* and *The Future of Local Business Discovery*
-- Genuine mentions in local publications, business communities, industry sites and community blogs
-- Partnerships and event collaborations that create real, citable references
-
-**What meelTe gets:** wider brand awareness beyond Google, more credibility, and users who first discover meelTe through an AI assistant.
+| # | Issue | Priority | Impact on search | Owner |
+|---|---|---|---|---|
+| **1** | City, state and country are empty in all 6 sample ads | **Critical** | Address data cannot be completed for Google; city-wide local searches suffer | Backend and app |
+| **2** | Location text contains Google Plus Codes (such as `WMFG+4FG`) or only a plot or floor number, with no neighborhood field | **High** | Unreadable page titles; ads cannot rank for searches such as "in Bellandur" | Backend and app |
+| **3** | Catalogue ads return no product list | **High** | Menus and multi-item offers are invisible to Google and to web visitors | Backend |
+| **4** | No "last updated" date on ads | **Medium** | Google cannot tell when prices or offers change, so it re-checks pages less often | Backend |
+| **5** | No PIN code | **Medium** | Weaker matching in Google's local map results | App |
+| **6** | Ads published with no price, no discount and a very short description (for example, "come and enjoy") | **Medium** | Google may treat these as thin, low-value pages | App |
 
 ---
 
-## How They Work Together
+## The Fixes
 
-Take one topic, **local business advertising**:
-
-- **AEO:** an article that answers "How can I advertise my local business online?" with clear steps and FAQs
-- **AIO:** the article and our advertising pages explain meelTe's features simply and accurately
-- **GEO:** supporting content and genuine external mentions establish meelTe as relevant to local advertising
-
-One piece of work serves all three. It also strengthens our Google rankings, so this plan fits naturally with our Blog SEO and Local SEO efforts.
-
----
-
-## Questions meelTe Will Show Up For
-
-These are the kinds of questions people ask AI assistants and Google's AI answers. Each maps to content we will create, so meelTe is there when someone asks.
-
-| People asking about... | Example questions | Content that answers it |
+| # | What to change | Example |
 |---|---|---|
-| **What meelTe is** | "What is a hyperlocal community platform?"; "What platforms connect local communities and businesses?" | Hyperlocal platform guide; clear homepage and About page |
-| **Finding local events** | "How can I find events happening near me?"; "Where can I find activities and communities in Ahmedabad?" | Event discovery guide; Ahmedabad page |
-| **Business promotion** | "How can I promote my small business in my local area?"; "Which platforms help local businesses reach nearby customers?" | Local advertising guide; business FAQs |
-| **Creating an advertisement** | "How do I create an advertisement for my business?"; "Who can advertise on meelTe?" | Step-by-step advertising guide; advertising page FAQs |
-| **Community events** | "How can I promote a community event?"; "What are the benefits of joining a local community?" | Event promotion guide; community article |
-
-**What this means for meelTe:** people who ask these questions already have a need. Event seekers become users, business owners become leads, and organizers bring communities onto the platform.
-
-> These are our target questions. AI platforms decide what to recommend and we cannot guarantee a mention, so we will test these questions regularly, track where meelTe appears and improve the content that earns results.
+| **1** | When a merchant pins a location, look up the address from the coordinates and save city, state and country | Bengaluru, Karnataka, India |
+| **2** | Add a separate neighborhood field, and make the location text start with a readable street, landmark or building name | Bellandur; "Opposite Central Mall, Bellandur, Bengaluru" |
+| **3** | Include the product list (name, price, photo) with each catalogue ad | Classic Vada Pav, ₹50 |
+| **4** | Return an "updated at" date, refreshed whenever the merchant edits the ad | 20 Nov 2026 |
+| **5** | Capture and return the PIN code | 560103 |
+| **6** | In the ad creation form, require either a price or a stated discount | Flat 10% off, or ₹50 |
 
 ---
 
-## 90-Day Plan
+## What an Ad Looks Like After the Fixes
 
-| When | Focus | Result |
+Once the data is complete, every ad page can publish a full structured-data block (JSON-LD) that tells Google exactly what the ad is, who is offering it and where. This is the target output for a normal ad:
+
+```html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Offer",
+      "@id": "https://meelte.com/ads/92dba26d-638c-47f0-b596-ad2b1ae8e7b2#offer",
+      "url": "https://meelte.com/ads/92dba26d-638c-47f0-b596-ad2b1ae8e7b2",
+      "name": "All Vegetables and Fruits Available",
+      "description": "Vegetables, fruits and cold drinks at Shri Paradise, Bengaluru.",
+      "image": "https://meelte.com/REPLACE-WITH-AD-IMAGE.jpg",
+      "price": "10",
+      "priceCurrency": "INR",
+      "validThrough": "2027-09-30",
+      "offeredBy": {
+        "@type": "GroceryStore",
+        "name": "Sri Madhurama Prasanna Sri Sai Vegetables",
+        "image": "https://meelte.com/REPLACE-WITH-AD-IMAGE.jpg",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Shri Paradise",
+          "addressLocality": "Bengaluru",
+          "addressRegion": "Karnataka",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 12.9356346,
+          "longitude": 77.7038372
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://meelte.com/"},
+        {"@type": "ListItem", "position": 2, "name": "All Vegetables and Fruits Available"}
+      ]
+    }
+  ]
+}
+</script>
+```
+
+`REPLACE-WITH-AD-IMAGE.jpg` stands for the real ad image on each page.
+
+### Where each field comes from
+
+| Field in the block | Data it needs | Fix |
 |---|---|---|
-| **Days 1-30: Foundation** | Review and clarify key pages; add FAQs; build a list of 20-30 real user questions; publish the first guides | Clear, accessible information about meelTe |
-| **Days 31-60: Authority** | Publish 2-3 articles per week; detailed advertising and community guides; Ahmedabad content; genuine external mentions | A stronger, more comprehensive online presence |
-| **Days 61-90: Measure and improve** | Test key questions across AI platforms; review Google performance; improve what works | Clear picture of which channels create value |
+| `addressLocality`, `addressRegion`, `addressCountry` | City, state and country saved on the ad | **#1** |
+| `streetAddress` | Readable street, landmark or building name (and neighborhood) instead of a Plus Code | **#2** |
+| `geo` | Coordinates (already working today) | none needed |
+| `price`, `priceCurrency` | A price or stated discount on every ad | **#6** |
+| `postalCode` (added to the address once available) | PIN code, for example `560103` | **#5** |
+| `name`, `description`, `image`, `url`, `validThrough` | Ad title, description, photo, link and end date (already working today) | none needed |
+
+The "last updated" date (fix #4) is used in the sitemap `lastmod` value, so Google knows when to re-check the page.
+
+### Catalogue ads (fix #3)
+
+Once the backend returns the product list, catalogue ads add the items under the business, so each product can be read by Google:
+
+```json
+"hasOfferCatalog": {
+  "@type": "OfferCatalog",
+  "name": "Menu",
+  "itemListElement": [
+    {
+      "@type": "Offer",
+      "price": "50",
+      "priceCurrency": "INR",
+      "itemOffered": {
+        "@type": "Product",
+        "name": "Classic Vada Pav",
+        "image": "https://meelte.com/REPLACE-WITH-PRODUCT-IMAGE.jpg"
+      }
+    }
+  ]
+}
+```
+
+### Before and after
+
+| | Today | After the fixes |
+|---|---|---|
+| City, state, country | Empty | Bengaluru, Karnataka, IN |
+| Street / area | Plus Code such as `WMFG+4FG` or a plot number | Readable street, landmark or building, with neighborhood |
+| PIN code | Missing | 560103 |
+| Catalogue products | Not returned | Name, price and photo for every item |
+| Last updated | Missing | Refreshed on every merchant edit |
+| Price / discount | Sometimes blank | Always present |
+| Structured data on the page | Incomplete address, partial details | Complete, as shown above |
+
+---
+
+## What We Get After These Changes
+
+| Benefit | Why it happens |
+|---|---|
+| **Ads can match searches by city and neighborhood** | Locality, region and street are filled in, so "Chai in Bellandur" has real address data to match |
+| **Complete, valid structured data on every ad** | No empty fields, so Google can read the offer, the business and the location without guessing |
+| **Better page titles and snippets** | Readable locations replace Plus Codes in titles and descriptions |
+| **Menus and catalogues become searchable** | Each product appears as its own item with name, price and photo |
+| **Faster pickup of price and offer changes** | The updated date tells Google when to re-crawl |
+| **Fewer thin pages** | Required price or discount and better descriptions keep low-value ads out of the "thin content" bucket |
+| **Stronger map and "near me" signals** | PIN code plus coordinates plus a full address agree with each other |
+| **Cleaner reporting in Search Console** | Fewer structured-data warnings, so real problems are easier to spot |
+| **One data format for web, app and search** | The same complete fields serve the website, the app and Google |
+
+Structured data helps Google understand a page and can make it eligible for richer listings, but it does not guarantee rankings or a particular display. We will measure results in Search Console and report only what we see.
+
+---
+
+## What We Already Do on the Website
+
+Until the data is fixed, the website covers part of the gap:
+
+- **Readable locations:** it removes Plus Codes and pulls out the first readable part of the address.
+- **Quality filter:** ads with no price, no discount, no location and almost no description are kept out of Google and the sitemap.
+- **Sitemap dates:** it uses the update date when available, and falls back to the creation date.
+- **Ready for products:** the ad page already shows a product list as soon as the backend sends one.
+
+These are stopgaps. They cannot create a missing city or restore a missing product list, so the data fixes are still needed.
+
+---
+
+## Fix Plan
+
+| Priority | Fixes | Reason |
+|---|---|---|
+| **First** | #1 City, state and country; #2 Neighborhood field | Biggest effect on local search, so they unlock everything else |
+| **Second** | #3 Catalogue products; #4 Updated date | Make content visible and keep Google up to date |
+| **Third** | #5 PIN code; #6 Required price or discount | Strengthen location signals and raise page quality |
 
 ---
 
@@ -119,37 +198,23 @@ These are the kinds of questions people ask AI assistants and Google's AI answer
 
 | What we track | What it tells us |
 |---|---|
-| AI brand mentions | Whether AI platforms mention meelTe for relevant questions |
-| AI referral traffic | Visitors arriving from AI platforms |
-| Answer visibility | Whether meelTe appears for target questions |
-| Brand search growth | Whether more people search for meelTe by name |
-| Organic impressions and clicks | Overall search performance |
-| Registrations and business leads | Real business results |
+| Share of ads with city, state, country and neighborhood filled | Whether the data gap is closed |
+| Ads indexed by Google, and any drop in "thin content" exclusions | Whether page quality is improving |
+| Impressions and clicks for city and neighborhood searches | Whether local visibility is growing |
+| Catalogue ads showing product lists on the web | Whether menus are now visible |
+| Time for an ad edit to appear in Google | Whether the updated date is working |
 
-AI platforms do not publish complete analytics. We will use referral data, repeated question testing and observable mentions as supporting evidence, and we will not present occasional AI responses as guaranteed rankings.
-
----
-
-## Why Now
-
-- **A new channel with early-mover advantage:** few local platforms are preparing for AI-driven discovery.
-- **Builds on existing work:** the same content supports Google and AI visibility.
-- **Low cost, lasting value:** clear information and genuine authority keep paying off over time.
-- **Measured approach:** we review results at 90 days before deciding where to invest further.
+We will report only what we can see in Search Console and our own data, and will not promise ranking results.
 
 ---
 
 ## Recommendation and Next Step
 
-**Start in this order:**
+**Start with fixes #1 and #2 (location data), because they affect every ad, then follow with the rest in the order above.**
 
-1. **AEO:** answer real questions through useful articles, FAQs and how-to guides.
-2. **AIO:** improve the clarity, accuracy and organization of meelTe's website information.
-3. **GEO:** gradually build authority, genuine references and visibility across AI platforms.
+**Requested approval:** Go-ahead for the backend and app teams to begin with the location fixes. The updated data format, with a target example for every field, is ready to share with them.
 
-**Requested approval:** Go-ahead to begin Days 1-30. A list of target questions and the first content plan will be ready for your review at the end of Week 1.
-
-> **The goal: wherever people look for local solutions, on Google or through an AI assistant, meelTe has a chance to be found.**
+> **The goal: every meelTe ad carries complete, readable information, so Google can match it to the person searching nearby.**
 
 ---
 

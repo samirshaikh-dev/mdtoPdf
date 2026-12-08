@@ -1,0 +1,1 @@
+python tools/md_to_pdf.py markdown.md meelTe-AI-Search-Visibility-Strategy-Plan.pdf --style strategy
