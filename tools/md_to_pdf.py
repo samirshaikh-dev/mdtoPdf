@@ -250,8 +250,6 @@ a {
 ul, ol {
   margin: 5pt 0 9pt;
   padding-left: 16pt;
-  break-inside: avoid;
-  page-break-inside: avoid;
 }
 
 p:has(+ table),
@@ -265,6 +263,8 @@ p:has(+ pre) {
 li {
   margin: 3.5pt 0;
   color: #334155;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 li::marker {
